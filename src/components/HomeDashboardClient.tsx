@@ -30,13 +30,6 @@ const MoreMenuBottomSheet = dynamic(() => import('@/components/MoreMenuBottomShe
 const MobileNavDrawer = dynamic(() => import('@/components/MobileNavDrawer'), { ssr: false });
 const RequestContributorModal = dynamic(() => import('@/components/RequestContributorModal'), { ssr: false });
 
-// Ilustrasi netral & menenangkan untuk thumbnail artikel pilihan di beranda
-const CURATED_ARTICLE_THUMBNAILS = [
-  'https://images.unsplash.com/photo-1584286595398-a59f21d313f5?auto=format&fit=crop&w=640&q=80',
-  'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=640&q=80',
-  'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=640&q=80',
-];
-
 type HomeKajianChip = 'hari_ini' | 'dekat_saya' | 'online' | 'tersimpan';
 
 /**
@@ -67,14 +60,11 @@ function parseTimeBadge(scheduleStr: string): { time: string; zone: string } {
  */
 function HomeArticleListItem({
   art,
-  index,
 }: {
   art: IslamicArticle;
-  index: number;
 }) {
   const [imgError, setImgError] = useState(false);
-  const fallbackThumb = CURATED_ARTICLE_THUMBNAILS[index % CURATED_ARTICLE_THUMBNAILS.length];
-  const displayImage = !imgError && art.imageUrl ? art.imageUrl : fallbackThumb;
+  const displayImage = !imgError && art.imageUrl ? art.imageUrl : null;
 
   return (
     <Link
@@ -83,7 +73,7 @@ function HomeArticleListItem({
     >
       {/* Thumbnail Kecil di Kiri */}
       <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden bg-[#e4eee8] dark:bg-emerald-950/60 shrink-0 relative border border-outline-variant/20">
-        {!imgError && displayImage ? (
+        {displayImage ? (
           <img
             src={displayImage}
             alt={art.title}
@@ -95,6 +85,9 @@ function HomeArticleListItem({
           <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center">
             <span className="material-symbols-outlined text-2xl text-[#126947] dark:text-emerald-400">
               menu_book
+            </span>
+            <span className="text-[8px] leading-tight font-bold text-[#126947]/85 dark:text-emerald-300/85 mt-1 line-clamp-1 max-w-full">
+              {art.sourceName}
             </span>
           </div>
         )}
@@ -127,14 +120,11 @@ function HomeArticleListItem({
  */
 function HomeArticleGridItem({
   art,
-  index,
 }: {
   art: IslamicArticle;
-  index: number;
 }) {
   const [imgError, setImgError] = useState(false);
-  const fallbackThumb = CURATED_ARTICLE_THUMBNAILS[index % CURATED_ARTICLE_THUMBNAILS.length];
-  const displayImage = !imgError && art.imageUrl ? art.imageUrl : fallbackThumb;
+  const displayImage = !imgError && art.imageUrl ? art.imageUrl : null;
 
   return (
     <Link
@@ -144,7 +134,7 @@ function HomeArticleGridItem({
       <div className="space-y-3">
         {/* Cover Thumbnail di Atas */}
         <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#e4eee8] dark:bg-emerald-950/60 relative border border-outline-variant/20">
-          {!imgError && displayImage ? (
+          {displayImage ? (
             <img
               src={displayImage}
               alt={art.title}
@@ -156,6 +146,9 @@ function HomeArticleGridItem({
             <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center">
               <span className="material-symbols-outlined text-3xl text-[#126947] dark:text-emerald-400">
                 menu_book
+              </span>
+              <span className="text-[11px] font-bold text-[#126947]/85 dark:text-emerald-300/85 mt-1.5 line-clamp-1 max-w-full">
+                {art.sourceName}
               </span>
             </div>
           )}
@@ -1193,8 +1186,8 @@ export default function HomeDashboardClient({ initialArticles = [] }: HomeDashbo
             <div className="space-y-3">
               {isArticlesLoading
                 ? Array.from({ length: 3 }).map((_, idx) => <HomeArticleCardSkeleton key={idx} />)
-                : featuredArticles.slice(0, 3).map((art, idx) => (
-                    <HomeArticleListItem key={art.id} art={art} index={idx} />
+                : featuredArticles.slice(0, 3).map((art) => (
+                    <HomeArticleListItem key={art.id} art={art} />
                   ))}
             </div>
           </section>
@@ -1507,8 +1500,8 @@ export default function HomeDashboardClient({ initialArticles = [] }: HomeDashbo
                   ? Array.from({ length: 3 }).map((_, idx) => (
                       <HomeArticleDesktopGridSkeleton key={idx} />
                     ))
-                  : featuredArticles.slice(0, 3).map((art, idx) => (
-                      <HomeArticleGridItem key={art.id} art={art} index={idx} />
+                  : featuredArticles.slice(0, 3).map((art) => (
+                      <HomeArticleGridItem key={art.id} art={art} />
                     ))}
               </div>
             </section>

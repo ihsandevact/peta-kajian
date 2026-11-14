@@ -125,7 +125,7 @@ function CatalogArticleCard({
                 <span className="material-symbols-outlined text-xl text-emerald-600/60 dark:text-emerald-400/60">
                   auto_stories
                 </span>
-                <span className="text-[9px] font-bold text-emerald-700/80 dark:text-emerald-300/80 mt-1 line-clamp-1">
+                <span className="text-[8px] leading-tight font-bold text-emerald-700/80 dark:text-emerald-300/80 mt-1 line-clamp-1 max-w-full">
                   {article.sourceName}
                 </span>
               </div>
@@ -199,26 +199,17 @@ function CatalogArticleCardSkeleton() {
   );
 }
 
-const CURATED_ARTICLE_THUMBNAILS = [
-  'https://images.unsplash.com/photo-1584286595398-a59f21d313f5?auto=format&fit=crop&w=640&q=80',
-  'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=640&q=80',
-  'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=640&q=80',
-  'https://images.unsplash.com/photo-1590076215667-875d4ef2d7ee?auto=format&fit=crop&w=640&q=80',
-];
-
 /**
  * Kartu Artikel Desktop (Grid 3-Kolom dengan Cover Image di Atas, konsisten dengan Homepage)
  */
 function CatalogArticleDesktopCard({
   article,
-  index,
   isSaved,
   onToggleBookmark,
   onShare,
-}: CatalogArticleCardProps & { index: number }) {
+}: CatalogArticleCardProps) {
   const [imgError, setImgError] = useState(false);
-  const fallbackThumb = CURATED_ARTICLE_THUMBNAILS[index % CURATED_ARTICLE_THUMBNAILS.length];
-  const displayImage = !imgError && article.imageUrl ? article.imageUrl : fallbackThumb;
+  const displayImage = !imgError && article.imageUrl ? article.imageUrl : null;
 
   return (
     <article className="p-4 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant/25 hover:border-[#126947]/40 transition-all flex flex-col justify-between group shadow-2xs">
@@ -228,7 +219,7 @@ function CatalogArticleDesktopCard({
           href={`/artikel/${article.slug}`}
           className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#e4eee8] dark:bg-emerald-950/60 relative block border border-outline-variant/20"
         >
-          {!imgError && displayImage ? (
+          {displayImage ? (
             <img
               src={displayImage}
               alt={article.title}
@@ -240,6 +231,9 @@ function CatalogArticleDesktopCard({
             <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center">
               <span className="material-symbols-outlined text-3xl text-[#126947] dark:text-emerald-400">
                 menu_book
+              </span>
+              <span className="text-[11px] font-bold text-[#126947]/85 dark:text-emerald-300/85 mt-1.5 line-clamp-1 max-w-full">
+                {article.sourceName}
               </span>
             </div>
           )}
@@ -860,11 +854,10 @@ export default function ArtikelIndexPage() {
 
             {/* Tampilan Desktop (lg+): 3-Column Grid Kartu Elegan Bergaya Beranda */}
             <div className="hidden lg:grid grid-cols-3 gap-6">
-              {articles.map((article, idx) => (
+              {articles.map((article) => (
                 <CatalogArticleDesktopCard
                   key={article.id}
                   article={article}
-                  index={idx}
                   isSaved={bookmarkedIds.has(article.id)}
                   onToggleBookmark={toggleBookmark}
                   onShare={handleShareWhatsApp}
