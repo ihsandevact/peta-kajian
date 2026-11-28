@@ -1,0 +1,67 @@
+# Todo: Aplikasi Android Peta Kajian (Expo + Hono + Turborepo)
+
+Detail, acceptance criteria, dan verifikasi tiap task ada di [plan.md](plan.md).
+Ukuran: S = 1–2 file · M = 3–5 file.
+Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store setelah lengkap · tanpa staging (Supabase lokal + `is_test`).
+
+## Phase 0 — Fondasi monorepo
+- [x] T1 (M) Ubah repo jadi workspace Turborepo, Next pindah ke `apps/web` — typecheck/test/build hijau, route build identik; lint sama dengan baseline (374 error lama, bukan regresi)
+- [ ] T2 (S) Sesuaikan Vercel Root Directory, GitHub Actions, skrip
+- [ ] **Checkpoint A** — deploy dari monorepo tanpa regresi; review user
+- [ ] T3 (M) Ekstrak `packages/domain` (+ test)
+- [ ] T4 (S) Ekstrak `packages/content`
+- [ ] T5 (S) `packages/db`: tipe Supabase + factory client
+- [ ] T5b (S) Baseline skema + Supabase lokal via Docker (pengganti staging) — user siapkan `supabase login`/`link`
+- [ ] T6 (M) `packages/ui-tokens` + preset Tailwind web
+- [ ] **Checkpoint B** — lint/test/typecheck/build hijau, web tanpa perubahan visual; review user
+
+## Phase 1 — API & kerangka app
+- [ ] T7 (S) Kerangka Hono di `packages/api`, mount `/api/v1`, `/health`
+- [ ] T8 (S) Middleware auth (Bearer/cookie, RLS per request) + `/me`
+- [ ] T9 (M) Scaffold Expo: expo-router, NativeWind, Reanimated, Gesture Handler, TanStack Query, jest-expo
+- [ ] T10 (M) Init React Native Reusables + tab bar seperti web
+- [ ] T10b (M) Primitif layout phone/tablet (SplitView, ResponsiveGrid, rotasi, navigation rail)
+- [ ] T11 (M) Login Google native → `signInWithIdToken`, `/me` via `hc` — user siapkan OAuth client Android
+- [ ] **Checkpoint C** — buka app, tab, login, API typed, phone & tablet; review user
+
+## Phase 2 — Layar MVP
+- [ ] T12 (M) Daftar kajian
+- [ ] T13 (M) Detail kajian (bottom sheet) + bookmark
+- [ ] T14 (M) Filter kajian + pemilih wilayah
+- [ ] T15 (M) Peta kajian MapLibre
+- [ ] **Checkpoint D** — cari → filter → detail → navigasi
+- [ ] T16 (M) Daftar masjid
+- [ ] T17 (M) Detail masjid + peta
+- [ ] T18 (M) Beranda (butuh T12, T19, T22)
+- [ ] **Checkpoint E** — Beranda & Masjid setara web
+- [ ] T19 (S) Daftar live + badge live di tab
+- [ ] T20 (S) Layar pemutar live (fullscreen, keep-awake)
+- [ ] T21 (M) Mini-player persisten (drag/minimize, `livePlayerMachine`)
+- [ ] **Checkpoint F** — menonton live lancar
+- [ ] T22 (S) Jadwal sholat dengan lokasi device
+- [ ] T23 (S) Kompas kiblat
+- [ ] T24 (S) Kalender hijriah
+- [ ] T25 (M) Profil (tanpa menu admin)
+- [ ] **Checkpoint G (MVP)** — end-to-end di phone & tablet nyata; review user (belum rilis)
+
+## Phase 3 — Tulis data, notifikasi, konten
+- [ ] T26 (M) Service kajian bersama (server action web memakai service)
+- [ ] T27 (S) Route Hono tulis kajian + request kontributor
+- [ ] T28 (M) Dashboard kontributor di mobile
+- [ ] T29 (M) Form tambah/edit kajian di mobile
+- [ ] **Checkpoint H** — kontributor kelola kajian dari app & web
+- [ ] T30 (M) Migrasi + registrasi token push (uji di Supabase lokal, backup sebelum produksi)
+- [ ] T31 (M) Dispatcher push Web Push + Expo/FCM, dipakai cron
+- [ ] T32 (S) Notifikasi lokal pengingat
+- [ ] **Checkpoint I** — notifikasi server & lokal, Web Push tetap jalan
+- [ ] T33 (M) Artikel (list + reader)
+- [ ] T34 (M) Doa, Dzikir (mode fokus), Sifat Sholat
+- [ ] T35 (M) Puasa, Leaderboard, FAQ
+- [ ] **Checkpoint J** — semua fitur non-admin tersedia; review user
+
+## Phase 4 — Rilis
+- [ ] T36 (S) Deep link / Android App Links
+- [ ] T37 (S) Ikon, splash, cache offline
+- [ ] T38 (M) EAS build profiles + CI Turbo
+- [ ] T39 (S) Play Store internal testing
+- [ ] **Checkpoint K** — uji internal ≥1 minggu, go/no-go produksi
