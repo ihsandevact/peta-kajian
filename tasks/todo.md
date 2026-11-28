@@ -13,7 +13,7 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 - [x] T5 (S) `packages/db`: tipe Supabase + factory client — `pnpm --filter @peta-kajian/db db:types` untuk regenerate
 - [x] T5b (S) Baseline skema + Supabase lokal via Docker (pengganti staging) — migrasi lama diarsip ke `supabase/migrations_legacy/`; `pnpm db:start` / `db:reset` / `db:local:on|off`
   - [ ] Nanti, sebelum migrasi baru pertama di-push: `supabase migration repair --status applied 20261128000000` di produksi (tulis ke tabel riwayat migrasi; minta izin user dulu)
-- [ ] T6 (M) `packages/ui-tokens` + preset Tailwind web
+- [x] T6 (M) `packages/ui-tokens` + preset Tailwind web — 112 nilai CSS variable (light/dark) identik sebelum/sesudah; web impor `tokens.css` via path relatif (resolver Tailwind di Turbopack tidak mengikuti export workspace)
 - [ ] **Checkpoint B** — lint/test/typecheck/build hijau, web tanpa perubahan visual; review user
 
 ## Phase 1 — API & kerangka app

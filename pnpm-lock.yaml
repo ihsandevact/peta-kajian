@@ -32,6 +32,9 @@ importers:
       '@peta-kajian/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@peta-kajian/ui-tokens':
+        specifier: workspace:*
+        version: link:../../packages/ui-tokens
       '@supabase/ssr':
         specifier: ^0.12.7
         version: 0.12.7(@supabase/supabase-js@2.117.2)
@@ -147,6 +150,18 @@ importers:
 
   packages/domain:
     devDependencies:
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.9
+        version: 2.1.9(@types/node@20.19.43)(lightningcss@1.32.0)
+
+  packages/ui-tokens:
+    devDependencies:
+      '@types/node':
+        specifier: ^20
+        version: 20.19.43
       typescript:
         specifier: ^5
         version: 5.9.3

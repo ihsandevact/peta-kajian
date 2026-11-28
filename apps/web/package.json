@@ -20,6 +20,7 @@
     "@peta-kajian/content": "workspace:*",
     "@peta-kajian/db": "workspace:*",
     "@peta-kajian/domain": "workspace:*",
+    "@peta-kajian/ui-tokens": "workspace:*",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.109.0",
     "@tanstack/react-query": "^5.104.4",

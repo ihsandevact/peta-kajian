@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Color, radius and spacing tokens shared with the mobile app (:root = light, .dark = dark).
+   Relative path on purpose: Tailwind's resolver inside Turbopack's PostCSS worker does not
+   resolve the "@peta-kajian/ui-tokens/tokens.css" workspace export. */
+@import "../../../../packages/ui-tokens/tokens.css";
 
 @theme {
   --color-surface: var(--surface);
@@ -24,12 +28,6 @@
   --color-tertiary: var(--tertiary-color);
   --color-on-tertiary: #ffffff;
   --color-tertiary-container: var(--tertiary-container);
-
-  --spacing-space-xs: 0.25rem;
-  --spacing-space-sm: 0.5rem;
-  --spacing-space-md: 0.75rem;
-  --spacing-space-lg: 1.25rem;
-  --spacing-space-xl: 2rem;
 
   --font-sans: 'Plus Jakarta Sans', var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-heading: 'Plus Jakarta Sans', var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -106,7 +104,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -151,117 +148,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-  color-scheme: light;
-  /* Abu-hijau netral untuk permukaan (warm sage-neutral) */
-  --surface: #f4f6f3;
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #eef1ed;
-  --surface-container: #e5eae4;
-  --surface-container-high: #dbe2da;
-  
-  --on-surface: #141a16;
-  --on-surface-variant: #46524a;
-  --outline: #6c7a70;
-  
-  --app-primary: #126947;
-  --on-primary: #ffffff;
-  --primary-container: #15803d;
-  --on-primary-container: #d3ffd5;
-
-  --secondary-color: #4d5d53;
-  --tertiary-color: #48586d;
-  --tertiary-container: #607087;
-
-  --background: #f4f6f3;
-  --foreground: #141a16;
-  --card: #ffffff;
-  --card-foreground: #141a16;
-  --popover: #ffffff;
-  --popover-foreground: #141a16;
-  --primary: #126947;
-  --primary-foreground: #ffffff;
-  --secondary: #eef1ed;
-  --secondary-foreground: #141a16;
-  --muted: #eef1ed;
-  --muted-foreground: #46524a;
-  --accent: #e4eee8;
-  --accent-foreground: #126947;
-  --destructive: #d92d20;
-  --border: #dfe5de;
-  --input: #dfe5de;
-  --ring: #126947;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: #f4f6f3;
-  --sidebar-foreground: #141a16;
-  --sidebar-primary: #126947;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e4eee8;
-  --sidebar-accent-foreground: #126947;
-  --sidebar-border: #dfe5de;
-  --sidebar-ring: #126947;
-}
-
-.dark {
-  color-scheme: dark;
-  /* Hijau gelap pekat, bukan hitam murni, supaya tetap terasa hangat */
-  --surface: #0a1410;
-  --surface-container-lowest: #0f1d17;
-  --surface-container-low: #13251d;
-  --surface-container: #182e24;
-  --surface-container-high: #203b2f;
-  
-  --on-surface: #ecf3ee;
-  --on-surface-variant: #9cb0a4;
-  --outline: #62786b;
-  
-  --app-primary: #10b981;
-  --on-primary: #ffffff;
-  --primary-container: #126947;
-  --on-primary-container: #dcfce7;
-
-  --secondary-color: #9cb0a4;
-  --tertiary-color: #cbd5e1;
-  --tertiary-container: #1e382c;
-
-  --background: #0a1410;
-  --foreground: #ecf3ee;
-  --card: #0f1d17;
-  --card-foreground: #ecf3ee;
-  --popover: #0f1d17;
-  --popover-foreground: #ecf3ee;
-  --primary: #10b981;
-  --primary-foreground: #ffffff;
-  --secondary: #13251d;
-  --secondary-foreground: #ecf3ee;
-  --muted: #13251d;
-  --muted-foreground: #9cb0a4;
-  --accent: #182e24;
-  --accent-foreground: #ecf3ee;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.14);
-  --ring: #10b981;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: #0f1d17;
-  --sidebar-foreground: #ecf3ee;
-  --sidebar-primary: #10b981;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #182e24;
-  --sidebar-accent-foreground: #ecf3ee;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #10b981;
 }
 
 @layer base {
