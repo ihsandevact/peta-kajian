@@ -99,7 +99,7 @@ export async function approveTelegramChannel(channelId: string) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const isAdmin = await checkIsAdmin(user);
+  const isAdmin = await checkIsAdmin(user, supabase);
   if (!isAdmin || !user) {
     return { success: false, error: 'Akses ditolak: Hanya admin yang dapat menyetujui channel.' };
   }
@@ -136,7 +136,7 @@ export async function rejectTelegramChannel(channelId: string, reason?: string) 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const isAdmin = await checkIsAdmin(user);
+  const isAdmin = await checkIsAdmin(user, supabase);
   if (!isAdmin || !user) {
     return { success: false, error: 'Akses ditolak: Hanya admin yang dapat menolak channel.' };
   }
@@ -172,7 +172,7 @@ export async function toggleTelegramChannelStatus(channelId: string, isActive: b
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const isAdmin = await checkIsAdmin(user);
+  const isAdmin = await checkIsAdmin(user, supabase);
   if (!isAdmin || !user) {
     return { success: false, error: 'Akses ditolak: Hanya admin yang dapat mengubah status aktif.' };
   }
@@ -208,7 +208,7 @@ export async function adminCreateTelegramChannel(payload: {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const isAdmin = await checkIsAdmin(user);
+  const isAdmin = await checkIsAdmin(user, supabase);
   if (!isAdmin || !user) {
     return { success: false, error: 'Akses ditolak: Hanya admin yang dapat menambahkan channel langsung.' };
   }
@@ -262,7 +262,7 @@ export async function deleteTelegramChannel(channelId: string) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const isAdmin = await checkIsAdmin(user);
+  const isAdmin = await checkIsAdmin(user, supabase);
   if (!isAdmin || !user) {
     return { success: false, error: 'Akses ditolak: Hanya admin yang dapat menghapus channel.' };
   }

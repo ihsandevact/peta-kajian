@@ -16,6 +16,11 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 - [x] T6 (M) `packages/ui-tokens` + preset Tailwind web — 112 nilai CSS variable (light/dark) identik sebelum/sesudah; web impor `tokens.css` via path relatif (resolver Tailwind di Turbopack tidak mengikuti export workspace)
 - [ ] **Checkpoint B** — lint/test/typecheck/build hijau, web tanpa perubahan visual; review user
 
+## Keamanan (ditemukan saat T8)
+- [x] S1 Perbaikan RLS `user_roles`: user bisa angkat diri jadi admin + data kontak terbaca publik — migrasi `20261128120000_secure_user_roles.sql`, 14 tes pgTAP (`pnpm db:test`), terbukti gagal tanpa perbaikan
+- [ ] S2 Terapkan S1 ke produksi (butuh izin user; sebelumnya `migration repair` baseline)
+- [ ] S3 Audit produksi: cek baris `user_roles` dengan role `admin`/`is_trusted` yang tidak dikenal
+
 ## Phase 1 — API & kerangka app
 - [x] T7 (S) Kerangka Hono di `packages/api`, mount `/api/v1`, `/health` — zod validator ditambahkan saat route pertama yang menerima input (T27)
 - [ ] T8 (S) Middleware auth (Bearer/cookie, RLS per request) + `/me`

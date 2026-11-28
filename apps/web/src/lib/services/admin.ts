@@ -1,5 +1,20 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '@peta-kajian/db';
 import { supabase } from '../supabase';
+import { createClient as createBrowserSupabase } from '@/utils/supabase/client';
 import type { StudySession } from './kajian';
+
+/**
+ * user_roles is readable only by the row's owner (and admins), so role lookups
+ * must run with the user's session. In the browser that is the cookie-backed
+ * client; server callers pass their own session client (utils/supabase/server).
+ * The anon `supabase` client has no session and would see no rows.
+ */
+function roleLookupClient(client?: SupabaseClient<Database>): SupabaseClient<Database> {
+  if (client) return client;
+  if (typeof window !== 'undefined') return createBrowserSupabase();
+  return supabase;
+}
 
 export const ADMIN_EMAILS = [
   'dev.ihsan.act@gmail.com',
@@ -10,7 +25,10 @@ export const ADMIN_EMAILS = [
  * 1. Email ada di whitelist ADMIN_EMAILS
  * 2. ATAU role di tabel user_roles bernilai 'admin'
  */
-export async function checkIsAdmin(user: { id?: string; email?: string } | null): Promise<boolean> {
+export async function checkIsAdmin(
+  user: { id?: string; email?: string } | null,
+  client?: SupabaseClient<Database>,
+): Promise<boolean> {
   if (!user) return false;
 
   // 1. Cek whitelist email
@@ -21,7 +39,7 @@ export async function checkIsAdmin(user: { id?: string; email?: string } | null)
   // 2. Cek database user_roles
   if (user.id) {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await roleLookupClient(client)
         .from('user_roles')
         .select('role')
         .eq('user_id', user.id)
@@ -54,13 +72,17 @@ export interface UserRoleInfo {
 /**
  * Mendapatkan role dan status kepercayaan (isTrusted) user
  */
-export async function getUserRoleAndStatus(user: { id: string; email?: string } | string): Promise<UserRoleInfo> {
+export async function getUserRoleAndStatus(
+  user: { id: string; email?: string } | string,
+  client?: SupabaseClient<Database>,
+): Promise<UserRoleInfo> {
+  const db = roleLookupClient(client);
   const userId = typeof user === 'string' ? user : user.id;
   const userEmail = typeof user === 'string' ? undefined : user.email;
   const isAdminByEmail = userEmail ? ADMIN_EMAILS.includes(userEmail.toLowerCase().trim()) : false;
 
   try {
-    const { data } = await supabase
+    const { data } = await db
       .from('user_roles')
       .select('role, is_trusted, request_status, community_name, whatsapp_number, request_note, requested_at')
       .eq('user_id', userId)
@@ -73,7 +95,7 @@ export async function getUserRoleAndStatus(user: { id: string; email?: string } 
 
       // Fallback jika di user_roles masih 'user' tapi pernah buat session (legacy contributor)
       if (role === 'user' && !isAdminByEmail) {
-        const { count } = await supabase
+        const { count } = await db
           .from('study_sessions')
           .select('id', { count: 'exact', head: true })
           .eq('created_by', userId);
@@ -94,7 +116,7 @@ export async function getUserRoleAndStatus(user: { id: string; email?: string } 
       };
     } else if (userId && !isAdminByEmail) {
       // Baris user_roles belum ada, periksa legacy session
-      const { count } = await supabase
+      const { count } = await db
         .from('study_sessions')
         .select('id', { count: 'exact', head: true })
         .eq('created_by', userId);
