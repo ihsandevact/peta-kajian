@@ -1,4 +1,4 @@
--- Secure public.user_roles.
+-- Protect privileged columns of public.user_roles.
 --
 -- 1) Privilege escalation: the policies "Users can request contributor role"
 --    (UPDATE) and "Users can insert their own role row" (INSERT) only check
@@ -7,10 +7,8 @@
 --    public.is_admin_user(). A trigger now blocks non-admins from changing the
 --    privileged columns, while still letting them submit a contributor request.
 --
--- 2) Data exposure: "Allow public read on user_roles" (USING true) let anyone,
---    including anon, read every user's email, WhatsApp number, community and
---    request note. Reads are now limited to the user's own row; admins keep
---    full access through "Admins can manage all user_roles".
+-- Independent of the web app code, so it can be applied right away. Reads are
+-- restricted separately in 20261128120100_restrict_user_roles_reads.sql.
 --
 -- Additive and backward compatible for the app's own flows: sign-up inserts
 -- role = 'user', contributor requests only set request_* fields and resend the
@@ -71,9 +69,3 @@ CREATE TRIGGER protect_user_roles_privileged_columns
   FOR EACH ROW
   EXECUTE FUNCTION public.protect_user_roles_privileged_columns();
 
--- Reads: own row only (admins are covered by "Admins can manage all user_roles").
-DROP POLICY IF EXISTS "Allow public read on user_roles" ON public.user_roles;
-DROP POLICY IF EXISTS "Users can read their own role row" ON public.user_roles;
-CREATE POLICY "Users can read their own role row" ON public.user_roles
-  FOR SELECT TO authenticated
-  USING (auth.uid() = user_id);

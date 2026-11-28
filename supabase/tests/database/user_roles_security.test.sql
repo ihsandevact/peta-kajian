@@ -1,4 +1,5 @@
--- pgTAP tests for migration 20261128120000_secure_user_roles.sql.
+-- pgTAP tests for migrations 20261128120000_protect_user_roles_columns.sql
+-- and 20261128120100_restrict_user_roles_reads.sql.
 -- Run locally: pnpm exec supabase test db
 BEGIN;
 SELECT plan(14);

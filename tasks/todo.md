@@ -17,8 +17,9 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 - [ ] **Checkpoint B** — lint/test/typecheck/build hijau, web tanpa perubahan visual; review user
 
 ## Keamanan (ditemukan saat T8)
-- [x] S1 Perbaikan RLS `user_roles`: user bisa angkat diri jadi admin + data kontak terbaca publik — migrasi `20261128120000_secure_user_roles.sql`, 14 tes pgTAP (`pnpm db:test`), terbukti gagal tanpa perbaikan
-- [ ] S2 Terapkan S1 ke produksi (butuh izin user; sebelumnya `migration repair` baseline)
+- [x] S1 Perbaikan RLS `user_roles`: user bisa angkat diri jadi admin + data kontak terbaca publik — migrasi `20261128120000_protect_user_roles_columns.sql` (trigger) + `20261128120100_restrict_user_roles_reads.sql` (baca), 14 tes pgTAP (`pnpm db:test`), terbukti gagal tanpa perbaikan
+- [ ] S2a Terapkan trigger (`…120000`) ke produksi — tidak bergantung kode, bisa segera (butuh izin user; `migration repair` baseline dulu)
+- [ ] S2b Terapkan pembatasan baca (`…120100`) ke produksi — HANYA setelah kode web commit cc15f59 ter-deploy di produksi
 - [ ] S3 Audit produksi: cek baris `user_roles` dengan role `admin`/`is_trusted` yang tidak dikenal
 
 ## Phase 1 — API & kerangka app
