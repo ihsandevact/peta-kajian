@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import { createAdminClient } from '@/utils/supabase/admin';
-import { ARTICLE_SOURCES, type ArticleSource, type IslamicArticle } from '@/data/initialArticles';
+import { ARTICLE_SOURCES, type ArticleSource, type IslamicArticle } from '@peta-kajian/content/initialArticles';
 
 export interface SyncFeedResult {
   sourceName: string;

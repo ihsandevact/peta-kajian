@@ -7,7 +7,7 @@ import {
   DOA_CATEGORIES,
   type DoaItem,
   type DoaCategory,
-} from '@/data/doaData';
+} from '@peta-kajian/content/doaData';
 import ThemeToggle from '@/components/ThemeToggle';
 import DesktopTopNavbar from '@/components/navigation/DesktopTopNavbar';
 

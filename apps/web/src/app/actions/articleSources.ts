@@ -4,7 +4,7 @@ import { createClient } from '@/utils/supabase/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import { ADMIN_EMAILS } from '@/lib/services/admin';
-import { ARTICLE_SOURCES } from '@/data/initialArticles';
+import { ARTICLE_SOURCES } from '@peta-kajian/content/initialArticles';
 
 export interface AdminArticleSourceRow {
   id: string;

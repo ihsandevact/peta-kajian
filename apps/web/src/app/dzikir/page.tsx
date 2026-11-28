@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { DZIKIR_ITEMS } from '@/data/dzikirData';
+import { DZIKIR_ITEMS } from '@peta-kajian/content/dzikirData';
 import DzikirFocusCard from '@/components/dzikir/DzikirFocusCard';
 import DzikirListView from '@/components/dzikir/DzikirListView';
 import ThemeToggle from '@/components/ThemeToggle';

@@ -10,7 +10,7 @@ import {
   KESALAHAN_UMUM_SHOLAT,
   type SifatSholatStep,
   type BacaanItem,
-} from '@/data/sifatSholatData';
+} from '@peta-kajian/content/sifatSholatData';
 import ThemeToggle from '@/components/ThemeToggle';
 import DesktopTopNavbar from '@/components/navigation/DesktopTopNavbar';
 

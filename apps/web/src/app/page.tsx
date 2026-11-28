@@ -5,7 +5,7 @@ import HomeDashboardSkeleton from '@/components/HomeDashboardSkeleton';
 import HomeDashboardClient from '@/components/HomeDashboardClient';
 import type { FilterState } from '@/components/HomeClient';
 import { createClient } from '@/utils/supabase/server';
-import type { IslamicArticle } from '@/data/initialArticles';
+import type { IslamicArticle } from '@peta-kajian/content/initialArticles';
 
 export type { FilterState };
 

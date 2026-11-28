@@ -23,7 +23,7 @@ import {
 } from '@/components/HomeDashboardSkeleton';
 import DailyHadithCard from '@/components/DailyHadithCard';
 import DesktopTopNavbar from '@/components/navigation/DesktopTopNavbar';
-import { type IslamicArticle } from '@/data/initialArticles';
+import { type IslamicArticle } from '@peta-kajian/content/initialArticles';
 
 // Dynamic lazy imports for interactive sheets/modals
 const MoreMenuBottomSheet = dynamic(() => import('@/components/MoreMenuBottomSheet'), { ssr: false });

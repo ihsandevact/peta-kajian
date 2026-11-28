@@ -7,7 +7,7 @@ import {
   ARTICLE_SOURCES,
   ARTICLE_CATEGORIES,
   type IslamicArticle,
-} from '@/data/initialArticles';
+} from '@peta-kajian/content/initialArticles';
 import ThemeToggle from '@/components/ThemeToggle';
 import DesktopTopNavbar from '@/components/navigation/DesktopTopNavbar';
 import { createClient } from '@/utils/supabase/client';

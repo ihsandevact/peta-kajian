@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useMemo } from 'react';
-import type { DzikirItem } from '@/data/dzikirData';
+import type { DzikirItem } from '@peta-kajian/content/dzikirData';
 
 interface DzikirFocusCardProps {
   item: DzikirItem;

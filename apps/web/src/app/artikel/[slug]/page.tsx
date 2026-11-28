@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import type { IslamicArticle } from '@/data/initialArticles';
+import type { IslamicArticle } from '@peta-kajian/content/initialArticles';
 import { createClient } from '@/utils/supabase/server';
 import ArticleReaderClient from './ArticleReaderClient';
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { IslamicArticle } from '@/data/initialArticles';
+import type { IslamicArticle } from '@peta-kajian/content/initialArticles';
 import ThemeToggle from '@/components/ThemeToggle';
 
 interface ArticleReaderClientProps {

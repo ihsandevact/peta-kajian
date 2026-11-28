@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
 import { checkIsAdmin } from '@/lib/services/admin';
-import { ARTICLE_SOURCES } from '@/data/initialArticles';
+import { ARTICLE_SOURCES } from '@peta-kajian/content/initialArticles';
 import AdminArticleSourcesTab from '@/components/admin/AdminArticleSourcesTab';
 import {
   getAdminArticlesAction,

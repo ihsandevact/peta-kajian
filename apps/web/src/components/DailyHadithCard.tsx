@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useCallback } from 'react';
-import { DAILY_HADITHS, type DailyHadith } from '@/data/dailyHadiths';
+import { DAILY_HADITHS, type DailyHadith } from '@peta-kajian/content/dailyHadiths';
 
 interface DailyHadithCardProps {
   variant?: 'default' | 'sidebar';
