@@ -1,4 +1,5 @@
 'use server'
+import type { TablesUpdate } from '@peta-kajian/db'
 
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
@@ -362,7 +363,7 @@ export async function updateKajian(formData: FormData) {
     }
 
     // 5. Update study session record
-    const updatePayload: Record<string, any> = {
+    const updatePayload: TablesUpdate<"study_sessions"> = {
       venue_id: venueId,
       title,
       speaker_name,

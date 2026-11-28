@@ -88,7 +88,8 @@ async function attachDuplicateFlags(
     .limit(3000);
 
   const nearby = (venues || []).filter(
-    (v: any) => typeof v.lat === 'number' && typeof v.lng === 'number'
+    (v): v is typeof v & { lat: number; lng: number } =>
+      typeof v.lat === 'number' && typeof v.lng === 'number'
   );
 
   return candidates.map((c) => {

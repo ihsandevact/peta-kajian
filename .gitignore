@@ -47,3 +47,6 @@ apps/web/data
 
 # turborepo
 .turbo
+
+# supabase cli local state
+supabase/.temp

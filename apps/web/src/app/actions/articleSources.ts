@@ -1,4 +1,5 @@
 'use server';
+import type { TablesUpdate } from '@peta-kajian/db';
 
 import { createClient } from '@/utils/supabase/server';
 import { createAdminClient } from '@/utils/supabase/admin';
@@ -236,7 +237,7 @@ export async function updateArticleSourceAction(
       return { success: false, error: 'URL feed RSS portal wajib diisi.' };
     }
 
-    const payload: Record<string, any> = {
+    const payload: TablesUpdate<"article_sources"> = {
       name: input.name.trim(),
       website_url: input.website_url.trim(),
       rss_feed_url: input.rss_feed_url.trim(),

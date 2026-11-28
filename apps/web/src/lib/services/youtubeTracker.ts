@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio';
 import { supabase } from '@/lib/supabase';
 import { createAdminClient } from '@/utils/supabase/admin';
+import type { Json } from '@peta-kajian/db';
 
 export interface UpcomingStreamItem {
   videoId: string;
@@ -1099,7 +1100,7 @@ export async function syncAllYoutubeChannels(): Promise<{
           const { data: existingSessions } = await supabaseServer
             .from('study_sessions')
             .select('id, title, stream_url')
-            .eq('stream_url', check.streamUrl)
+            .eq('stream_url', check.streamUrl!)
             .limit(1);
 
           let sessionId = existingSessions && existingSessions.length > 0 ? existingSessions[0].id : null;
@@ -1141,8 +1142,8 @@ export async function syncAllYoutubeChannels(): Promise<{
                 current_video_id: check.videoId,
                 current_video_title: check.title,
                 current_session_id: sessionId,
-                upcoming_streams: upcomingClean,
-                ended_streams: mergedEnded,
+                upcoming_streams: upcomingClean as unknown as Json,
+                ended_streams: mergedEnded as unknown as Json,
                 last_live_at: nowIso,
                 last_checked_at: nowIso,
                 updated_at: nowIso,
@@ -1179,8 +1180,8 @@ export async function syncAllYoutubeChannels(): Promise<{
                 current_video_id: check.videoId,
                 current_video_title: check.title,
                 current_session_id: sessionId,
-                upcoming_streams: upcomingClean,
-                ended_streams: mergedEnded,
+                upcoming_streams: upcomingClean as unknown as Json,
+                ended_streams: mergedEnded as unknown as Json,
                 last_live_at: nowIso,
                 last_checked_at: nowIso,
                 updated_at: nowIso,
@@ -1254,8 +1255,8 @@ export async function syncAllYoutubeChannels(): Promise<{
                 current_video_id: null,
                 current_video_title: null,
                 current_session_id: null,
-                upcoming_streams: upcomings,
-                ended_streams: finalEndedStreams,
+                upcoming_streams: upcomings as unknown as Json,
+                ended_streams: finalEndedStreams as unknown as Json,
                 last_checked_at: nowIso,
                 updated_at: nowIso,
               })
@@ -1290,8 +1291,8 @@ export async function syncAllYoutubeChannels(): Promise<{
             await supabaseServer
               .from('youtube_channels')
               .update({
-                upcoming_streams: upcomings,
-                ended_streams: finalEndedStreams,
+                upcoming_streams: upcomings as unknown as Json,
+                ended_streams: finalEndedStreams as unknown as Json,
                 last_checked_at: nowIso,
                 updated_at: nowIso,
               })

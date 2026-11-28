@@ -13,6 +13,7 @@
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
+    "supabase": "^3.4.0",
     "turbo": "^2.11.13"
   }
 }

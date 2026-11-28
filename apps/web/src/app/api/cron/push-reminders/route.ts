@@ -148,7 +148,7 @@ async function handlePushRemindersCron(req: NextRequest) {
       const venueName = (session.venues as any)?.name || 'Masjid Terkait';
       const payload = {
         title: `🔔 Kajian 2 Jam Lagi: ${session.title}`,
-        body: `Insya Allah dimulai pukul ${new Date(session.start_datetime).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} bersama ${session.speaker_name} di ${venueName}. Ketuk untuk melihat rute & detail.`,
+        body: `Insya Allah dimulai pukul ${new Date(session.start_datetime!).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} bersama ${session.speaker_name} di ${venueName}. Ketuk untuk melihat rute & detail.`,
         url: `/?session=${session.id}`,
         data: { sessionId: session.id },
       };

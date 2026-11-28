@@ -1,4 +1,5 @@
 'use server';
+import type { TablesUpdate } from '@peta-kajian/db';
 
 import { createClient } from '@/utils/supabase/server';
 import { createAdminClient } from '@/utils/supabase/admin';
@@ -395,7 +396,7 @@ export async function updateArticleAction(
       ? input.tags.map((t) => t.trim()).filter(Boolean)
       : [];
 
-    const updatePayload: Record<string, any> = {
+    const updatePayload: TablesUpdate<"articles"> = {
       title,
       slug,
       summary: finalSummary,

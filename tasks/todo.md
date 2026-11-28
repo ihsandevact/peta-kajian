@@ -10,7 +10,7 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 - [ ] **Checkpoint A** — deploy dari monorepo tanpa regresi; review user
 - [x] T3 (M) Ekstrak `packages/domain` (+ test) — `youtubeIframe` tetap di web (adapter DOM); lint paket menyusul bersama `packages/config`
 - [x] T4 (S) Ekstrak `packages/content`
-- [ ] T5 (S) `packages/db`: tipe Supabase + factory client
+- [x] T5 (S) `packages/db`: tipe Supabase + factory client — `pnpm --filter @peta-kajian/db db:types` untuk regenerate
 - [ ] T5b (S) Baseline skema + Supabase lokal via Docker (pengganti staging) — user siapkan `supabase login`/`link`
 - [ ] T6 (M) `packages/ui-tokens` + preset Tailwind web
 - [ ] **Checkpoint B** — lint/test/typecheck/build hijau, web tanpa perubahan visual; review user
