@@ -11,7 +11,8 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 - [x] T3 (M) Ekstrak `packages/domain` (+ test) — `youtubeIframe` tetap di web (adapter DOM); lint paket menyusul bersama `packages/config`
 - [x] T4 (S) Ekstrak `packages/content`
 - [x] T5 (S) `packages/db`: tipe Supabase + factory client — `pnpm --filter @peta-kajian/db db:types` untuk regenerate
-- [ ] T5b (S) Baseline skema + Supabase lokal via Docker (pengganti staging) — user siapkan `supabase login`/`link`
+- [x] T5b (S) Baseline skema + Supabase lokal via Docker (pengganti staging) — migrasi lama diarsip ke `supabase/migrations_legacy/`; `pnpm db:start` / `db:reset` / `db:local:on|off`
+  - [ ] Nanti, sebelum migrasi baru pertama di-push: `supabase migration repair --status applied 20261128000000` di produksi (tulis ke tabel riwayat migrasi; minta izin user dulu)
 - [ ] T6 (M) `packages/ui-tokens` + preset Tailwind web
 - [ ] **Checkpoint B** — lint/test/typecheck/build hijau, web tanpa perubahan visual; review user
 

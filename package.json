@@ -10,7 +10,12 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:local:on": "node scripts/supabase-local-env.mjs on",
+    "db:local:off": "node scripts/supabase-local-env.mjs off"
   },
   "devDependencies": {
     "supabase": "^3.4.0",

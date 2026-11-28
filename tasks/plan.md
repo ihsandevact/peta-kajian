@@ -147,7 +147,8 @@ Setelah CP-G, grup Kontributor / Push / Konten independen. **Sequential wajib:**
 **Estimated scope:** S
 
 #### Task 5b: Baseline skema dan Supabase lokal (pengganti staging)
-**Description:** Tabel inti (`study_sessions`, `venues`, dst.) tidak ada di `supabase/migrations`. Dump skema produksi (schema-only, termasuk RLS & fungsi) menjadi migrasi baseline bertanggal sebelum `20261014_*`, tambahkan `supabase/config.toml`, dan skrip `db:local` untuk menjalankan Supabase lokal via Docker. Seed minimal dari `database/seed.sql`.
+**Description:** Tabel inti (`study_sessions`, `venues`, dst.) tidak ada di `supabase/migrations`. Dump skema produksi (schema-only, termasuk RLS & fungsi) menjadi migrasi baseline, tambahkan `supabase/config.jsonc`, dan skrip untuk menjalankan Supabase lokal via Docker. Seed minimal yang cocok dengan skema saat ini.
+**Hasil (2026-11-28):** produksi tidak punya riwayat migrasi dan file lama punya versi duplikat + perubahan data, jadi file lama diarsip ke `supabase/migrations_legacy/` dan baseline tunggal `20261128000000_baseline.sql` menggantikannya. `db diff --remote` hanya melaporkan drop/add ulang dua CHECK constraint `study_sessions` dengan definisi identik (artefak normalisasi alat diff). Mendaftarkan baseline sebagai applied di produksi (`migration repair`) ditunda sampai migrasi baru pertama (T30) dan butuh izin user.
 **Acceptance criteria:**
 - [ ] `supabase db reset` lokal membangun skema lengkap tanpa error (baseline + semua migrasi)
 - [ ] `supabase db diff` antara lokal dan produksi kosong (tidak ada drift)
