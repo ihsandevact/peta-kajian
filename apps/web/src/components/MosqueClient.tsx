@@ -12,8 +12,8 @@ import {
   type MosqueVenue,
 } from '@/lib/services/venues';
 import { fetchRoute, type RouteResult } from '@/lib/services/routing';
-import { calculateDistance } from '@/utils/distance';
-import { getPrayerScheduleAndNext } from '@/utils/prayerTimes';
+import { calculateDistance } from '@peta-kajian/domain/distance';
+import { getPrayerScheduleAndNext } from '@peta-kajian/domain/prayerTimes';
 import { createClient } from '@/utils/supabase/client';
 import type { User } from '@supabase/supabase-js';
 import { getUserRoleAndStatus } from '@/lib/services/admin';
@@ -23,7 +23,7 @@ import {
   doesMosqueMatchRegion,
   type MosqueRegionSelection,
 } from './MosqueRegionPickerModal';
-import { ALL_CITIES, INDONESIA_PROVINCES } from '@/utils/regions';
+import { ALL_CITIES, INDONESIA_PROVINCES } from '@peta-kajian/domain/regions';
 import type { MapFocusArea } from './MosqueMap';
 import { useBottomNav } from '@/context/BottomNavContext';
 import type { StudySession } from '@/lib/services/kajian';

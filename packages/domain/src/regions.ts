@@ -1,5 +1,5 @@
-import type { StudySession } from '@/lib/services/kajian';
-import { calculateDistance } from '@/utils/distance';
+import type { StudySession } from './session';
+import { calculateDistance } from './distance';
 
 export interface CityItem {
   id: string;

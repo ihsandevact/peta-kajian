@@ -11,7 +11,7 @@ import {
   bulkApproveSessions,
 } from '@/app/actions/admin';
 import type { StudySession } from '@/lib/services/kajian';
-import { getEffectiveSessionInfo } from '@/utils/recurring';
+import { getEffectiveSessionInfo } from '@peta-kajian/domain/recurring';
 import { useAttendance } from '@/utils/attendance';
 import AdminScraperModal from '@/components/AdminScraperModal';
 import { fetchActiveTelegramChannels, type TelegramChannel } from '@/lib/services/telegram';

@@ -5,7 +5,7 @@ import {
   getTodayKajian,
   formatDistanceLabel,
 } from '../kajianQuery';
-import type { StudySession } from '@/lib/services/kajian';
+import type { StudySession } from '../session';
 
 describe('formatDistanceLabel', () => {
   it('formats meters when distance is under 1 km', () => {

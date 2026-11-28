@@ -19,7 +19,7 @@ import {
   sendMute,
   sendUnmute as sendYouTubeUnmute,
   sendListening,
-} from '@/lib/domain/youtubeIframe';
+} from '@/lib/youtubeIframe';
 
 export interface WatchVideoData {
   videoId: string;

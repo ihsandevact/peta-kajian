@@ -16,7 +16,7 @@ import {
   sendPauseVideo,
   sendListening,
   sendYouTubeCommand,
-} from '@/lib/domain/youtubeIframe';
+} from '@/lib/youtubeIframe';
 
 export interface PlayingVideoInfo {
   videoId: string;

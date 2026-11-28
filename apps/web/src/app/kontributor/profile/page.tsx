@@ -7,7 +7,7 @@ import { createClient } from '@/utils/supabase/client';
 import type { StudySession } from '@/lib/services/kajian';
 import dynamic from 'next/dynamic';
 import { deleteKajian } from '@/app/actions/kajian';
-import { getEffectiveSessionInfo } from '@/utils/recurring';
+import { getEffectiveSessionInfo } from '@peta-kajian/domain/recurring';
 import { checkIsAdmin, getUserRoleAndStatus, type UserRoleInfo } from '@/lib/services/admin';
 import DynamicBackButton from '@/components/navigation/DynamicBackButton';
 import { useAttendance } from '@/utils/attendance';

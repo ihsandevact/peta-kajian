@@ -1,7 +1,7 @@
 'use server';
 
 import { createClient } from '@/utils/supabase/server';
-import { calculateDistance } from '@/utils/distance';
+import { calculateDistance } from '@peta-kajian/domain/distance';
 
 /**
  * Kandidat masjid dari katalog Overture Maps (tabel staging `mosque_candidates`)

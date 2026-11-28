@@ -1,6 +1,6 @@
 import { createClient as createBrowserSupabase } from '@/utils/supabase/client';
 import { supabase as staticSupabase } from '../supabase';
-import { calculateDistance } from '@/utils/distance';
+import { calculateDistance } from '@peta-kajian/domain/distance';
 import type { StudySession } from './kajian';
 
 function getSupabase() {

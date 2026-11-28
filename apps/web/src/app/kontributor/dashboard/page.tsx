@@ -10,7 +10,7 @@ import dynamic from 'next/dynamic'
 import { searchPlaces } from '@/lib/services/geocoding'
 
 import RecurringRuleSelector from '@/components/RecurringRuleSelector'
-import { RecurringRule } from '@/utils/recurring'
+import { RecurringRule } from '@peta-kajian/domain/recurring'
 import { checkIsAdmin, getUserRoleAndStatus, type UserRoleInfo } from '@/lib/services/admin'
 import DynamicBackButton from '@/components/navigation/DynamicBackButton'
 

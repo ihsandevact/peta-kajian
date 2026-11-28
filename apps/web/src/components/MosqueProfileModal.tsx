@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Drawer } from 'vaul';
 import type { MosqueVenue } from '@/lib/services/venues';
 import type { StudySession } from '@/lib/services/kajian';
-import { getEffectiveSessionInfo } from '@/utils/recurring';
+import { getEffectiveSessionInfo } from '@peta-kajian/domain/recurring';
 import { useBookmarks } from '@/utils/bookmarks';
 import { useAttendance } from '@/utils/attendance';
 

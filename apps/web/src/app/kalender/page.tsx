@@ -7,7 +7,7 @@ import {
   getMonthCalendarCells,
   type CalendarDayCell,
   type HijriDate,
-} from '@/utils/hijri';
+} from '@peta-kajian/domain/hijri';
 import HijriCalendarGrid from '@/components/kalender/HijriCalendarGrid';
 import ThemeToggle from '@/components/ThemeToggle';
 import DesktopTopNavbar from '@/components/navigation/DesktopTopNavbar';

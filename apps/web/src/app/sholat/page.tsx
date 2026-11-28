@@ -9,8 +9,8 @@ import {
   calculateQiblaDirection,
   findClosestCity,
   type IndonesianCity,
-} from '@/utils/qibla';
-import { getFullPrayerSchedule, type FullPrayerSchedule } from '@/utils/prayerTimes';
+} from '@peta-kajian/domain/qibla';
+import { getFullPrayerSchedule, type FullPrayerSchedule } from '@peta-kajian/domain/prayerTimes';
 import QiblaCompass from '@/components/sholat/QiblaCompass';
 import ThemeToggle from '@/components/ThemeToggle';
 import DesktopTopNavbar from '@/components/navigation/DesktopTopNavbar';

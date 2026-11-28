@@ -15,7 +15,7 @@ import {
   type LivePlayerMode,
   type LivePlayerState,
   type ActiveLiveStream,
-} from '@/lib/domain/livePlayerMachine';
+} from '@peta-kajian/domain/livePlayerMachine';
 
 export type { LivePlayerMode, LivePlayerState, ActiveLiveStream };
 

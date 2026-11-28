@@ -12,7 +12,7 @@ import {
   sendSeekTo,
   sendListening,
   parseYouTubeIframeMessage,
-} from '@/lib/domain/youtubeIframe';
+} from '@/lib/youtubeIframe';
 import { triggerLoginNudge } from '@/components/LoginNudgePrompt';
 import { createClient } from '@/utils/supabase/client';
 import { FEATURE_FLAGS } from '@/config/features';

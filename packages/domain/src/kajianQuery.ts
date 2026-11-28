@@ -1,7 +1,7 @@
-import { hasPhysicalLocation, type StudySession } from '@/lib/services/kajian';
-import { calculateDistance, estimateTravelTime } from '@/utils/distance';
-import { getEffectiveSessionInfo } from '@/utils/recurring';
-import { type SelectedRegion, sessionMatchesRegion } from '@/utils/regions';
+import { hasPhysicalLocation, type StudySession } from './session';
+import { calculateDistance, estimateTravelTime } from './distance';
+import { getEffectiveSessionInfo } from './recurring';
+import { type SelectedRegion, sessionMatchesRegion } from './regions';
 
 export interface EvaluatedStudySession {
   session: StudySession;

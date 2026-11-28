@@ -3,9 +3,9 @@ import Map, { NavigationControl, Marker, Popup, Source, Layer, type MapRef } fro
 import { setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { type StudySession, hasPhysicalLocation } from '@/lib/services/kajian';
-import type { SelectedRegion } from '@/utils/regions';
+import type { SelectedRegion } from '@peta-kajian/domain/regions';
 import type { RouteResult } from '@/lib/services/routing';
-import { calculateDistance } from '@/utils/distance';
+import { calculateDistance } from '@peta-kajian/domain/distance';
 import VenueCard from './VenueCard';
 import OnlineStreamingOverlay from './OnlineStreamingOverlay';
 import { useTheme } from '@/context/ThemeContext';

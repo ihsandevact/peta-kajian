@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { MosqueVenue } from '@/lib/services/venues';
-import { estimateTravelTime } from '@/utils/distance';
+import { estimateTravelTime } from '@peta-kajian/domain/distance';
 
 interface MosquePopupCardProps {
   mosque: MosqueVenue;

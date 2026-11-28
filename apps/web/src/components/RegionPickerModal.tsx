@@ -9,7 +9,7 @@ import {
   type SelectedRegion,
   type ProvinceGroup,
   type CityItem,
-} from '@/utils/regions';
+} from '@peta-kajian/domain/regions';
 import type { StudySession } from '@/lib/services/kajian';
 import { useDebounce } from '@/lib/hooks/useDebounce';
 

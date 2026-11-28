@@ -7,7 +7,7 @@ import {
   PRAYER_PRESETS,
   formatRecurringSummary,
   getNextOccurrence,
-} from '@/utils/recurring';
+} from '@peta-kajian/domain/recurring';
 
 interface RecurringRuleSelectorProps {
   isRecurring: boolean;

@@ -8,7 +8,7 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 - [x] T1 (M) Ubah repo jadi workspace Turborepo, Next pindah ke `apps/web` — typecheck/test/build hijau, route build identik; lint sama dengan baseline (374 error lama, bukan regresi)
 - [ ] T2 (S) Sesuaikan Vercel Root Directory, GitHub Actions, skrip
 - [ ] **Checkpoint A** — deploy dari monorepo tanpa regresi; review user
-- [ ] T3 (M) Ekstrak `packages/domain` (+ test)
+- [x] T3 (M) Ekstrak `packages/domain` (+ test) — `youtubeIframe` tetap di web (adapter DOM); lint paket menyusul bersama `packages/config`
 - [ ] T4 (S) Ekstrak `packages/content`
 - [ ] T5 (S) `packages/db`: tipe Supabase + factory client
 - [ ] T5b (S) Baseline skema + Supabase lokal via Docker (pengganti staging) — user siapkan `supabase login`/`link`

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import type { StudySession } from '@/lib/services/kajian';
 import { updateKajian } from '@/app/actions/kajian';
 import RecurringRuleSelector from './RecurringRuleSelector';
-import { RecurringRule, parseRecurringPattern } from '@/utils/recurring';
+import { RecurringRule, parseRecurringPattern } from '@peta-kajian/domain/recurring';
 import VenueLocationPicker from './VenueLocationPicker';
 
 interface EditSessionModalProps {

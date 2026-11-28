@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { type StudySession, hasPhysicalLocation } from '@/lib/services/kajian';
-import { getEffectiveSessionInfo } from '@/utils/recurring';
+import { getEffectiveSessionInfo } from '@peta-kajian/domain/recurring';
 import { useBookmarks } from '@/utils/bookmarks';
 import { useAttendance } from '@/utils/attendance';
 import { subscribeToPushNotifications } from '@/utils/webPushClient';

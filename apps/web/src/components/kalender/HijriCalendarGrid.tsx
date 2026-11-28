@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import type { CalendarDayCell, FastingType } from '@/utils/hijri';
+import type { CalendarDayCell, FastingType } from '@peta-kajian/domain/hijri';
 
 interface HijriCalendarGridProps {
   cells: CalendarDayCell[];

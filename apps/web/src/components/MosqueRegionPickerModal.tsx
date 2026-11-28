@@ -7,7 +7,7 @@ import {
   ALL_CITIES,
   type ProvinceGroup,
   type CityItem,
-} from '@/utils/regions';
+} from '@peta-kajian/domain/regions';
 import type { MosqueVenue } from '@/lib/services/venues';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 
