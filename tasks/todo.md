@@ -24,7 +24,7 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 
 ## Phase 1 — API & kerangka app
 - [x] T7 (S) Kerangka Hono di `packages/api`, mount `/api/v1`, `/health` — zod validator ditambahkan saat route pertama yang menerima input (T27)
-- [ ] T8 (S) Middleware auth (Bearer/cookie, RLS per request) + `/me`
+- [x] T8 (S) Middleware auth (Bearer/cookie, RLS per request) + `/me` — diuji ke Supabase lokal: Bearer valid/cookie valid 200, tanpa/garbage/tampered 401
 - [ ] T9 (M) Scaffold Expo: expo-router, NativeWind, Reanimated, Gesture Handler, TanStack Query, jest-expo
 - [ ] T10 (M) Init React Native Reusables + tab bar seperti web
 - [ ] T10b (M) Primitif layout phone/tablet (SplitView, ResponsiveGrid, rotasi, navigation rail)

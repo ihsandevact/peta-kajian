@@ -132,6 +132,15 @@ importers:
 
   packages/api:
     dependencies:
+      '@peta-kajian/db':
+        specifier: workspace:*
+        version: link:../db
+      '@supabase/ssr':
+        specifier: ^0.12.7
+        version: 0.12.7(@supabase/supabase-js@2.117.2)
+      '@supabase/supabase-js':
+        specifier: ^2.109.0
+        version: 2.117.2
       hono:
         specifier: ^4.13.23
         version: 4.13.23
