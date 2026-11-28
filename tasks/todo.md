@@ -17,7 +17,7 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 - [ ] **Checkpoint B** — lint/test/typecheck/build hijau, web tanpa perubahan visual; review user
 
 ## Phase 1 — API & kerangka app
-- [ ] T7 (S) Kerangka Hono di `packages/api`, mount `/api/v1`, `/health`
+- [x] T7 (S) Kerangka Hono di `packages/api`, mount `/api/v1`, `/health` — zod validator ditambahkan saat route pertama yang menerima input (T27)
 - [ ] T8 (S) Middleware auth (Bearer/cookie, RLS per request) + `/me`
 - [ ] T9 (M) Scaffold Expo: expo-router, NativeWind, Reanimated, Gesture Handler, TanStack Query, jest-expo
 - [ ] T10 (M) Init React Native Reusables + tab bar seperti web
