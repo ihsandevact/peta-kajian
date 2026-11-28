@@ -18,9 +18,9 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 
 ## Keamanan (ditemukan saat T8)
 - [x] S1 Perbaikan RLS `user_roles`: user bisa angkat diri jadi admin + data kontak terbaca publik — migrasi `20261128120000_protect_user_roles_columns.sql` (trigger) + `20261128120100_restrict_user_roles_reads.sql` (baca), 14 tes pgTAP (`pnpm db:test`), terbukti gagal tanpa perbaikan
-- [ ] S2a Terapkan trigger (`…120000`) ke produksi — tidak bergantung kode, bisa segera (butuh izin user; `migration repair` baseline dulu)
+- [x] S2a Terapkan trigger (`…120000`) ke produksi — dijalankan user lewat SQL Editor 2026-11-28. Riwayat migrasi produksi belum mencatatnya: sebelum `db push` pertama, `supabase migration repair --status applied 20261128000000 20261128120000`
 - [ ] S2b Terapkan pembatasan baca (`…120100`) ke produksi — HANYA setelah kode web commit cc15f59 ter-deploy di produksi
-- [ ] S3 Audit produksi: cek baris `user_roles` dengan role `admin`/`is_trusted` yang tidak dikenal
+- [x] S3 Audit produksi: cek baris `user_roles` dengan role `admin`/`is_trusted` yang tidak dikenal — dicek user 2026-11-28, aman
 
 ## Phase 1 — API & kerangka app
 - [x] T7 (S) Kerangka Hono di `packages/api`, mount `/api/v1`, `/health` — zod validator ditambahkan saat route pertama yang menerima input (T27)
