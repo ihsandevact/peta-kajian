@@ -25,7 +25,8 @@ Keputusan: pnpm · `id.petakajian.app` · phone + tablet · rilis Play Store set
 ## Phase 1 — API & kerangka app
 - [x] T7 (S) Kerangka Hono di `packages/api`, mount `/api/v1`, `/health` — zod validator ditambahkan saat route pertama yang menerima input (T27)
 - [x] T8 (S) Middleware auth (Bearer/cookie, RLS per request) + `/me` — diuji ke Supabase lokal: Bearer valid/cookie valid 200, tanpa/garbage/tampered 401
-- [ ] T9 (M) Scaffold Expo: expo-router, NativeWind, Reanimated, Gesture Handler, TanStack Query, jest-expo
+- [x] T9 (M) Scaffold Expo: expo-router, NativeWind, Reanimated, Gesture Handler, TanStack Query, jest-expo — SDK 58 (React 19.3 / RN 0.88), NativeWind 4.2.7; bundle Android lolos, light/dark dicek di web. Belum dicoba di device/emulator Android
+  - [ ] Cek runtime di device/emulator Android (NativeWind 4.2.7 baru mendokumentasikan SDK 57)
 - [ ] T10 (M) Init React Native Reusables + tab bar seperti web
 - [ ] T10b (M) Primitif layout phone/tablet (SplitView, ResponsiveGrid, rotasi, navigation rail)
 - [ ] T11 (M) Login Google native → `signInWithIdToken`, `/me` via `hc` — user siapkan OAuth client Android
