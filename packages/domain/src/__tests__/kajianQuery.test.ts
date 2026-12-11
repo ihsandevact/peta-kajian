@@ -228,15 +228,6 @@ describe('Kajian Schedule & Query Engine', () => {
       expect(results.some((r) => r.session.id === 'session-past')).toBe(false);
     });
 
-    it('shows past sessions when explicitly requesting "selesai"', () => {
-      const results = evaluateAndQuerySessions(fixtureSessions, {
-        filter: { time: 'selesai' },
-        referenceTime: fixedNow,
-      });
-      expect(results.some((r) => r.session.id === 'session-past')).toBe(true);
-      expect(results.some((r) => r.session.id === 'session-live')).toBe(false);
-    });
-
     it('filters today and live sessions for "hari_ini"', () => {
       const results = evaluateAndQuerySessions(fixtureSessions, {
         filter: { time: 'hari_ini' },

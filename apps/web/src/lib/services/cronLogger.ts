@@ -1,6 +1,11 @@
 import { createAdminClient } from '@/utils/supabase/admin';
 
-export type CronJobName = 'youtube-tracker' | 'push-reminders' | 'telegram-scraper' | 'rss-article-sync';
+export type CronJobName =
+  | 'youtube-tracker'
+  | 'push-reminders'
+  | 'telegram-scraper'
+  | 'rss-article-sync'
+  | 'cleanup-past-sessions';
 export type CronStatus = 'success' | 'error';
 
 export interface SystemCronLog {
@@ -78,6 +83,12 @@ export async function fetchCronSummaries(client?: any): Promise<CronJobSummary[]
       title: 'Sindikasi Artikel Islam (RSS)',
       schedule: 'Setiap 6 Jam',
       icon: 'article',
+    },
+    {
+      name: 'cleanup-past-sessions',
+      title: 'Hapus Kajian Lewat > 90 Hari',
+      schedule: 'Setiap Hari (03:00 WIB)',
+      icon: 'delete_sweep',
     },
   ];
 

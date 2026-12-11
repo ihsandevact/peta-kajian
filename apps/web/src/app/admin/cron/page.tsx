@@ -157,6 +157,13 @@ export default function AdminCronMonitoringPage() {
             Sindikasi Artikel
           </span>
         );
+      case 'cleanup-past-sessions':
+        return (
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-50 text-slate-700 dark:bg-slate-950/40 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+            <span className="material-symbols-outlined text-[14px]">delete_sweep</span>
+            Hapus Kajian Lewat
+          </span>
+        );
       default:
         return <span>{jobName}</span>;
     }
@@ -322,6 +329,15 @@ export default function AdminCronMonitoringPage() {
                         <span className="text-outline">Artikel Tersimpan:</span>
                         <span className="font-bold text-emerald-600">
                           {job.latestLog?.summary?.totalInserted ?? 0} Artikel
+                        </span>
+                      </div>
+                    )}
+
+                    {job.jobName === 'cleanup-past-sessions' && (
+                      <div className="flex items-center justify-between text-on-surface-variant pt-1 border-t border-surface-container-high/40">
+                        <span className="text-outline">Kajian Dihapus:</span>
+                        <span className="font-bold text-on-surface">
+                          {job.latestLog?.summary?.deletedCount ?? 0} Sesi
                         </span>
                       </div>
                     )}

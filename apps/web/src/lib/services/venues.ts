@@ -1,5 +1,6 @@
 import { createClient as createBrowserSupabase } from '@/utils/supabase/client';
 import { supabase as staticSupabase } from '../supabase';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 import { calculateDistance } from '@peta-kajian/domain/distance';
 import type { StudySession } from './kajian';
 
@@ -291,19 +292,28 @@ export async function fetchAllMosques(options: FetchMosquesOptions = {}): Promis
     // 1. Ambil total baris di `venues` & seluruh `study_sessions` aktif secara paralel
     const [countRes, sessionsRes] = await Promise.all([
       supabaseClient.from('venues').select('id', { count: 'exact', head: true }),
-      supabaseClient
-        .from('study_sessions')
-        .select('id, venue_id, status, title, speaker_name, start_datetime, is_recurring, recurring_pattern, poster_url, is_test')
-        .eq('status', 'confirmed'),
+      fetchAllRows((from, to) =>
+        supabaseClient
+          .from('study_sessions')
+          .select('id, venue_id, status, title, speaker_name, start_datetime, is_recurring, recurring_pattern, poster_url, is_test')
+          .eq('status', 'confirmed')
+          .order('id', { ascending: true })
+          .range(from, to)
+      ),
     ]);
 
     let sessionRows: any[] = Array.isArray(sessionsRes.data) ? sessionsRes.data : [];
     // Fallback jika kolom is_test belum tersedia di database
-    if (sessionsRes.error && sessionsRes.error.message?.includes('is_test')) {
-      const fallbackSessions = await supabaseClient
-        .from('study_sessions')
-        .select('id, venue_id, status, title, speaker_name, start_datetime, is_recurring, recurring_pattern, poster_url')
-        .eq('status', 'confirmed');
+    const sessionsErrMsg = (sessionsRes.error as { message?: string } | null)?.message;
+    if (sessionsErrMsg?.includes('is_test')) {
+      const fallbackSessions = await fetchAllRows((from, to) =>
+        supabaseClient
+          .from('study_sessions')
+          .select('id, venue_id, status, title, speaker_name, start_datetime, is_recurring, recurring_pattern, poster_url')
+          .eq('status', 'confirmed')
+          .order('id', { ascending: true })
+          .range(from, to)
+      );
       sessionRows = Array.isArray(fallbackSessions.data) ? fallbackSessions.data : [];
     }
 

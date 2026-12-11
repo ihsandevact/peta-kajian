@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 import { hasPhysicalLocation, type StudySession } from '@peta-kajian/domain/session';
 
 export { hasPhysicalLocation, type StudySession, type Venue } from '@peta-kajian/domain/session';
@@ -16,6 +17,11 @@ export async function fetchActiveSessions(
   const requireLocation = options.requireLocation ?? true;
   const includeTestSessions = options.includeTestSessions ?? false;
 
+  // Kajian tematik dianggap selesai 2 jam setelah mulai (sama dengan isPast di domain/recurring).
+  // Jangan ambil yang sudah lewat: PostgREST membatasi 1000 baris per query, dan kajian lama
+  // (urutan start_datetime naik) akan memenuhi kuota sehingga kajian baru terpotong.
+  const pastCutoff = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+
   const buildQuery = (withTestFilter: boolean) => {
     let q = supabase
       .from('study_sessions')
@@ -24,6 +30,7 @@ export async function fetchActiveSessions(
         venues${requireLocation ? '!inner' : ''} (*)
       `)
       .eq('status', 'confirmed')
+      .or(`is_recurring.eq.true,start_datetime.is.null,start_datetime.gte.${pastCutoff}`)
       .order('start_datetime', { ascending: true });
 
     if (withTestFilter) {
@@ -98,10 +105,14 @@ export interface LeaderboardGroup {
 
 export async function fetchContributorLeaderboard(): Promise<LeaderboardGroup> {
   try {
-    const { data } = await supabase
-      .from('study_sessions')
-      .select('contributor_name')
-      .not('contributor_name', 'is', null);
+    const { data } = await fetchAllRows<{ contributor_name: string | null }>((from, to) =>
+      supabase
+        .from('study_sessions')
+        .select('contributor_name')
+        .not('contributor_name', 'is', null)
+        .order('id', { ascending: true })
+        .range(from, to)
+    );
 
     const volunteerCounts: Record<string, number> = {};
     const channelCounts: Record<string, number> = {};

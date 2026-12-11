@@ -622,17 +622,6 @@ export default function SidebarFilter({
               }));
             }}
           />
-          <Pill
-            active={filters.time === 'selesai'}
-            label="Arsip Selesai"
-            onClick={() =>
-              setFilters((p) => ({
-                ...p,
-                time: p.time === 'selesai' ? 'semua' : 'selesai',
-                audience: ['umum', 'ikhwan', 'akhwat'],
-              }))
-            }
-          />
         </div>
       </div>
 
@@ -735,16 +724,6 @@ export default function SidebarFilter({
                 <p className="text-xs text-on-surface-variant max-w-[240px]">
                   Tandai kajian favorit dengan ikon simpan untuk menyusun jadwal kajian pribadi
                   Anda.
-                </p>
-              </>
-            ) : filters.time === 'selesai' ? (
-              <>
-                <span className="material-symbols-outlined text-[36px] text-outline/60">
-                  history
-                </span>
-                <p className="font-semibold text-on-surface">Tidak Ada Arsip Kajian Selesai</p>
-                <p className="text-xs text-on-surface-variant max-w-[240px]">
-                  Belum ada riwayat kajian masa lalu yang sesuai dengan filter pencarian ini.
                 </p>
               </>
             ) : filters.time === 'akhwat' ? (

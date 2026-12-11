@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@peta-kajian/db';
 import { supabase } from '../supabase';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 import { createClient as createBrowserSupabase } from '@/utils/supabase/client';
 import type { StudySession } from './kajian';
 
@@ -144,18 +145,23 @@ export async function getUserRoleAndStatus(
  */
 export async function fetchSessionsByStatus(status: 'pending' | 'confirmed' | 'rejected' | 'all'): Promise<StudySession[]> {
   try {
-    let query = supabase
-      .from('study_sessions')
-      .select(`
-        *,
-        venues (*)
-      `);
+    const { data, error } = await fetchAllRows<StudySession>((from, to) => {
+      let query = supabase
+        .from('study_sessions')
+        .select(`
+          *,
+          venues (*)
+        `);
 
-    if (status !== 'all') {
-      query = query.eq('status', status);
-    }
+      if (status !== 'all') {
+        query = query.eq('status', status);
+      }
 
-    const { data, error } = await query.order('created_at', { ascending: false });
+      return query
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: true })
+        .range(from, to) as unknown as PromiseLike<{ data: StudySession[] | null; error: unknown }>;
+    });
 
     if (error) {
       console.error('Error fetching admin sessions:', error);
@@ -180,11 +186,16 @@ export async function fetchAdminStats(): Promise<{
   totalAttendees: number;
 }> {
   try {
-    const { data } = await supabase
-      .from('study_sessions')
-      .select('status, attendees_count');
+    const { data, error } = await fetchAllRows<{ status: string | null; attendees_count: number | null }>(
+      (from, to) =>
+        supabase
+          .from('study_sessions')
+          .select('status, attendees_count')
+          .order('id', { ascending: true })
+          .range(from, to)
+    );
 
-    if (!data) {
+    if (error || data.length === 0) {
       return { pending: 0, confirmed: 0, rejected: 0, total: 0, totalAttendees: 0 };
     }
 

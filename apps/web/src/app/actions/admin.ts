@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import { ADMIN_EMAILS } from '@/lib/services/admin';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 
 function cleanNullableString(val: unknown): string | null {
   if (typeof val !== 'string') return null;
@@ -426,22 +427,31 @@ export async function syncAndFetchAdminUsers() {
     }
 
     // 2. Ambil data sesi kajian (untuk menghitung kontribusi)
-    const { data: sessionRows } = await supabase
-      .from('study_sessions')
-      .select('created_by, contributor_name');
+    const { data: sessionRows } = await fetchAllRows<{ created_by: string | null; contributor_name: string | null }>(
+      (from, to) =>
+        supabase
+          .from('study_sessions')
+          .select('created_by, contributor_name')
+          .order('id', { ascending: true })
+          .range(from, to)
+    );
 
     // 3. Ambil data role lengkap
-    const { data: roleRows } = await supabase
-      .from('user_roles')
-      .select('*');
+    const { data: roleRows } = await fetchAllRows((from, to) =>
+      supabase.from('user_roles').select('*').order('user_id', { ascending: true }).range(from, to)
+    );
 
     // 4. Ambil data RSVP kehadiran per user_id dari session_attendees
     const rsvpCountByUserId: Record<string, number> = {};
     try {
-      const { data: attendeeRows } = await supabase
-        .from('session_attendees')
-        .select('user_id')
-        .not('user_id', 'is', null);
+      const { data: attendeeRows } = await fetchAllRows<{ user_id: string | null }>((from, to) =>
+        supabase
+          .from('session_attendees')
+          .select('user_id')
+          .not('user_id', 'is', null)
+          .order('id', { ascending: true })
+          .range(from, to)
+      );
 
       (attendeeRows || []).forEach((a: any) => {
         if (a.user_id) {

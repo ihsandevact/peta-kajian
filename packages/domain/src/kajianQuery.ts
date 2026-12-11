@@ -22,7 +22,6 @@ export type KajianTimeFilter =
   | 'hari_ini'
   | 'berlangsung'
   | 'terbaru'
-  | 'selesai'
   | 'rutin'
   | 'online'
   | 'akhwat'
@@ -179,9 +178,8 @@ export function evaluateAndQuerySessions(
 
     // 1g. Filter Status Waktu / Temporal
     // Smart Filtering: Sembunyikan kajian tematik yang sudah lewat dari feed utama,
-    // kecuali pengguna sengaja memilih tab 'selesai' atau tab 'tersimpan'.
+    // kecuali pengguna sengaja memilih tab 'tersimpan'.
     if (
-      timeFilter !== 'selesai' &&
       timeFilter !== 'tersimpan' &&
       evaluated.isPast &&
       !evaluated.isRecurring
@@ -198,7 +196,6 @@ export function evaluateAndQuerySessions(
       continue;
     }
     if (timeFilter === 'terbaru' && evaluated.isPast && !evaluated.isRecurring) continue;
-    if (timeFilter === 'selesai' && (!evaluated.isPast || evaluated.isRecurring)) continue;
     if (timeFilter === 'rutin' && !evaluated.isRecurring) continue;
     if (timeFilter === 'online' && !session.is_online && !session.stream_url) continue;
     if (timeFilter === 'akhwat' && session.audience_type !== 'akhwat') continue;

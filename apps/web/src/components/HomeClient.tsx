@@ -9,7 +9,6 @@ import { evaluateAndQuerySessions } from '@peta-kajian/domain/kajianQuery';
 import { calculateDistance } from '@peta-kajian/domain/distance';
 import { createClient } from '@/utils/supabase/client';
 import { type SelectedRegion, sessionMatchesRegion } from '@peta-kajian/domain/regions';
-import { getEffectiveSessionInfo } from '@peta-kajian/domain/recurring';
 import { useBookmarks } from '@/utils/bookmarks';
 import { useOnlineStatus } from '@/utils/offlineCache';
 import { useActiveSessionsQuery } from '@/lib/hooks/useActiveSessionsQuery';
@@ -614,7 +613,8 @@ export default function HomeClient() {
         setFilters(p => ({
           ...p,
           searchQuery: q !== null && q.trim() !== '' ? q : p.searchQuery,
-          time: time !== null && time.trim() !== '' ? time : p.time,
+          // Filter 'selesai' (arsip) sudah dihapus: tautan lama dengan ?time=selesai kembali ke default
+          time: time !== null && time.trim() !== '' && time !== 'selesai' ? time : p.time,
         }));
       }
     }
@@ -627,10 +627,6 @@ export default function HomeClient() {
       if (sessionId) {
         const found = sessions.find(s => s.id === sessionId);
         if (found) {
-          const info = getEffectiveSessionInfo(found, new Date());
-          if (info.isPast && !found.is_recurring) {
-            setFilters(p => ({ ...p, time: 'selesai' }));
-          }
           setSelectedSession(found);
           setMobileView('map');
         }

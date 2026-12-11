@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { createClient } from '@/utils/supabase/client';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 import {
   toggleUserRole,
   toggleUserTrusted,
@@ -62,14 +63,19 @@ export default function AdminUsersPage() {
     const supabase = createClient();
     try {
       // 1. Ambil semua study_sessions untuk menghitung kontribusi per nama & user_id
-      const { data: sessionRows } = await supabase
-        .from('study_sessions')
-        .select('created_by, contributor_name');
+      const { data: sessionRows } = await fetchAllRows<{ created_by: string | null; contributor_name: string | null }>(
+        (from, to) =>
+          supabase
+            .from('study_sessions')
+            .select('created_by, contributor_name')
+            .order('id', { ascending: true })
+            .range(from, to)
+      );
 
       // 2. Ambil data role dan permohonan dari user_roles
-      const { data: roleRows } = await supabase
-        .from('user_roles')
-        .select('*');
+      const { data: roleRows } = await fetchAllRows((from, to) =>
+        supabase.from('user_roles').select('*').order('user_id', { ascending: true }).range(from, to)
+      );
 
       // Hitung sesi per user_id & nama
       const sessionCountByUserId: Record<string, number> = {};
