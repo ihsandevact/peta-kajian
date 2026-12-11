@@ -140,38 +140,87 @@ export async function getUserRoleAndStatus(
   };
 }
 
+export type AdminSessionStatusFilter = 'pending' | 'confirmed' | 'rejected' | 'all';
+
+export const ADMIN_SESSIONS_PAGE_SIZE = 20;
+
+export interface AdminSessionsPage {
+  sessions: StudySession[];
+  total: number;
+}
+
 /**
- * Mengambil daftar sesi berdasarkan status moderasi
+ * Satu halaman daftar moderasi kajian (terbaru dulu). Filter status & pencarian dijalankan
+ * di database, jadi halaman admin tidak perlu memuat seluruh tabel.
+ * Pencarian mencocokkan judul, ustadz, relawan, dan nama masjid.
  */
-export async function fetchSessionsByStatus(status: 'pending' | 'confirmed' | 'rejected' | 'all'): Promise<StudySession[]> {
+export async function fetchAdminSessionsPage({
+  status,
+  search = '',
+  page = 1,
+  pageSize = ADMIN_SESSIONS_PAGE_SIZE,
+}: {
+  status: AdminSessionStatusFilter;
+  search?: string;
+  page?: number;
+  pageSize?: number;
+}): Promise<AdminSessionsPage> {
   try {
-    const { data, error } = await fetchAllRows<StudySession>((from, to) => {
-      let query = supabase
-        .from('study_sessions')
-        .select(`
-          *,
-          venues (*)
-        `);
+    // Karakter , ( ) memecah sintaks filter or() PostgREST; % dan _ adalah wildcard ilike.
+    const term = search.replace(/[,()%_\\*]/g, ' ').trim();
 
-      if (status !== 'all') {
-        query = query.eq('status', status);
-      }
-
-      return query
-        .order('created_at', { ascending: false })
-        .order('id', { ascending: true })
-        .range(from, to) as unknown as PromiseLike<{ data: StudySession[] | null; error: unknown }>;
-    });
-
-    if (error) {
-      console.error('Error fetching admin sessions:', error);
-      return [];
+    let venueIds: string[] = [];
+    if (term) {
+      const { data: venueRows } = await supabase
+        .from('venues')
+        .select('id')
+        .ilike('name', `%${term}%`)
+        .limit(200);
+      venueIds = (venueRows || []).map((v) => v.id);
     }
 
-    return (data || []) as StudySession[];
+    let query = supabase
+      .from('study_sessions')
+      .select(
+        `
+        *,
+        venues (*)
+      `,
+        { count: 'exact' }
+      );
+
+    if (status !== 'all') {
+      query = query.eq('status', status);
+    }
+
+    if (term) {
+      const pattern = `%${term}%`;
+      const conditions = [
+        `title.ilike.${pattern}`,
+        `speaker_name.ilike.${pattern}`,
+        `contributor_name.ilike.${pattern}`,
+      ];
+      if (venueIds.length > 0) {
+        conditions.push(`venue_id.in.(${venueIds.join(',')})`);
+      }
+      query = query.or(conditions.join(','));
+    }
+
+    const from = (Math.max(1, page) - 1) * pageSize;
+    const { data, error, count } = await query
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: true })
+      .range(from, from + pageSize - 1);
+
+    if (error) {
+      console.error('Error fetching admin sessions page:', error);
+      return { sessions: [], total: 0 };
+    }
+
+    return { sessions: (data || []) as StudySession[], total: count ?? 0 };
   } catch (err) {
-    console.error('Fetch Admin Sessions Exception:', err);
-    return [];
+    console.error('Fetch Admin Sessions Page Exception:', err);
+    return { sessions: [], total: 0 };
   }
 }
 
