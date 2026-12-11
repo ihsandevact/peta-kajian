@@ -1,0 +1,25 @@
+{
+  "name": "@peta-kajian/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@peta-kajian/db": "workspace:*",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.109.0",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vitest": "^2.1.9"
+  }
+}

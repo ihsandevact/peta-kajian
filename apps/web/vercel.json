@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/telegram-scraper",
+      "schedule": "0 23 * * *"
+    },
+    {
+      "path": "/api/cron/cleanup-past-sessions",
+      "schedule": "0 20 * * *"
+    }
+  ]
+}

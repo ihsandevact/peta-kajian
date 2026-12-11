@@ -1,0 +1,4 @@
+/* Color variables are injected by tailwind.config.js from @peta-kajian/ui-tokens. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
