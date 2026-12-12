@@ -1,8 +1,13 @@
 'use client';
 
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import dynamic from 'next/dynamic';
-import { fetchSessionsByStatus, fetchAdminStats } from '@/lib/services/admin';
+import {
+  fetchAdminSessionsPage,
+  fetchAdminStats,
+  ADMIN_SESSIONS_PAGE_SIZE,
+  type AdminSessionStatusFilter,
+} from '@/lib/services/admin';
 import {
   approveSession,
   rejectSession,
@@ -52,15 +57,25 @@ export default function AdminModerationPage() {
   const confirmDialog = useConfirm();
   const [sessions, setSessions] = useState<StudySession[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'pending' | 'confirmed' | 'rejected' | 'all'>('pending');
+  const [activeTab, setActiveTab] = useState<AdminSessionStatusFilter>('pending');
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const [stats, setStats] = useState({ pending: 0, confirmed: 0, rejected: 0, total: 0, totalAttendees: 0 });
+  const [page, setPage] = useState(1);
+  const [totalInView, setTotalInView] = useState(0);
+  const totalPages = Math.max(1, Math.ceil(totalInView / ADMIN_SESSIONS_PAGE_SIZE));
+
+  // Ganti tab sekaligus kembali ke halaman 1 (satu render, satu request)
+  const changeTab = (tab: AdminSessionStatusFilter) => {
+    setActiveTab(tab);
+    setPage(1);
+  };
   const { getExtraCount } = useAttendance();
 
+  // Total dari statistik server (seluruh kajian) + selisih RSVP lokal untuk kajian di halaman ini
   const effectiveTotalAttendees = useMemo(() => {
-    return sessions.reduce((acc, s) => acc + Math.max(0, (s.attendees_count || 0) + getExtraCount(s.id)), 0);
-  }, [sessions, getExtraCount]);
+    return Math.max(0, stats.totalAttendees + sessions.reduce((acc, s) => acc + getExtraCount(s.id), 0));
+  }, [stats.totalAttendees, sessions, getExtraCount]);
 
   // Moderation & Bulk Selection state
   const [processingId, setProcessingId] = useState<string | null>(null);
@@ -75,27 +90,60 @@ export default function AdminModerationPage() {
   const [channels, setChannels] = useState<TelegramChannel[]>([]);
   const [isScraperModalOpen, setIsScraperModalOpen] = useState(false);
 
-  const loadData = useCallback(async () => {
+  // Penanda request terakhir: respons halaman yang sudah basi (tab/halaman berganti) diabaikan
+  const pageRequestRef = useRef(0);
+
+  const loadPage = useCallback(async () => {
+    const requestId = ++pageRequestRef.current;
     setLoading(true);
     try {
-      const [data, statsData, channelsData] = await Promise.all([
-        fetchSessionsByStatus('all'),
-        fetchAdminStats(),
-        fetchActiveTelegramChannels(),
-      ]);
-      setSessions(data);
-      setStats(statsData);
-      setChannels(channelsData);
+      const pageData = await fetchAdminSessionsPage({
+        status: activeTab,
+        search: debouncedSearchQuery,
+        page,
+      });
+      if (requestId !== pageRequestRef.current) return;
+
+      // Halaman bisa kosong setelah aksi (mis. item terakhir di tab Menunggu disetujui): mundur ke halaman terakhir
+      const lastPage = Math.max(1, Math.ceil(pageData.total / ADMIN_SESSIONS_PAGE_SIZE));
+      if (page > lastPage) {
+        setPage(lastPage);
+        return;
+      }
+      setSessions(pageData.sessions);
+      setTotalInView(pageData.total);
     } catch (err) {
       console.error('Error loading admin sessions:', err);
     } finally {
-      setLoading(false);
+      if (requestId === pageRequestRef.current) setLoading(false);
+    }
+  }, [activeTab, debouncedSearchQuery, page]);
+
+  const loadMeta = useCallback(async () => {
+    try {
+      const [statsData, channelsData] = await Promise.all([
+        fetchAdminStats(),
+        fetchActiveTelegramChannels(),
+      ]);
+      setStats(statsData);
+      setChannels(channelsData);
+    } catch (err) {
+      console.error('Error loading admin stats:', err);
     }
   }, []);
 
+  // Dipanggil setelah aksi moderasi: muat ulang halaman aktif + statistik
+  const loadData = useCallback(async () => {
+    await Promise.all([loadPage(), loadMeta()]);
+  }, [loadPage, loadMeta]);
+
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    loadPage();
+  }, [loadPage]);
+
+  useEffect(() => {
+    loadMeta();
+  }, [loadMeta]);
 
   // Handle Toggle Publish (Publish / Unpublish)
   const handleTogglePublish = async (id: string, title: string, publish: boolean) => {
@@ -167,27 +215,8 @@ export default function AdminModerationPage() {
     }
   };
 
-  // Filtered Sessions
-  const filteredList = useMemo(() => {
-    return sessions.filter((s) => {
-      // Tab filter
-      if (activeTab !== 'all' && s.status !== activeTab) {
-        return false;
-      }
-
-      // Search query (debounced 300ms)
-      if (debouncedSearchQuery.trim()) {
-        const q = debouncedSearchQuery.toLowerCase();
-        const mTitle = s.title?.toLowerCase().includes(q);
-        const mSpeaker = s.speaker_name?.toLowerCase().includes(q);
-        const mVenue = s.venues?.name?.toLowerCase().includes(q);
-        const mContributor = s.contributor_name?.toLowerCase().includes(q);
-        if (!mTitle && !mSpeaker && !mVenue && !mContributor) return false;
-      }
-
-      return true;
-    });
-  }, [sessions, activeTab, debouncedSearchQuery]);
+  // Tab & pencarian sudah difilter di server (fetchAdminSessionsPage); ini satu halaman hasilnya
+  const filteredList = sessions;
 
   // Daftar kajian berstatus 'pending' di tampilan saat ini (untuk Multiple Select / Select All)
   const pendingSessionsInView = useMemo(
@@ -195,10 +224,10 @@ export default function AdminModerationPage() {
     [filteredList]
   );
 
-  // Bersihkan pilihan saat berpindah tab
+  // Bersihkan pilihan saat berpindah tab atau halaman
   useEffect(() => {
     setSelectedIds(new Set());
-  }, [activeTab]);
+  }, [activeTab, page]);
 
   const selectedPendingIds = useMemo(
     () => pendingSessionsInView.filter((s) => selectedIds.has(s.id)).map((s) => s.id),
@@ -318,7 +347,7 @@ export default function AdminModerationPage() {
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
             <div
-              onClick={() => setActiveTab('pending')}
+              onClick={() => changeTab('pending')}
               className={`p-3 sm:p-4 rounded-2xl border transition-all cursor-pointer ${
                 activeTab === 'pending'
                   ? 'bg-amber-500/10 border-amber-500 shadow-sm'
@@ -333,7 +362,7 @@ export default function AdminModerationPage() {
             </div>
 
             <div
-              onClick={() => setActiveTab('confirmed')}
+              onClick={() => changeTab('confirmed')}
               className={`p-3 sm:p-4 rounded-2xl border transition-all cursor-pointer ${
                 activeTab === 'confirmed'
                   ? 'bg-emerald-500/10 border-emerald-500 shadow-sm'
@@ -348,7 +377,7 @@ export default function AdminModerationPage() {
             </div>
 
             <div
-              onClick={() => setActiveTab('rejected')}
+              onClick={() => changeTab('rejected')}
               className={`p-3 sm:p-4 rounded-2xl border transition-all cursor-pointer ${
                 activeTab === 'rejected'
                   ? 'bg-red-500/10 border-red-500 shadow-sm'
@@ -363,7 +392,7 @@ export default function AdminModerationPage() {
             </div>
 
             <div
-              onClick={() => setActiveTab('all')}
+              onClick={() => changeTab('all')}
               className={`p-3 sm:p-4 rounded-2xl border transition-all cursor-pointer ${
                 activeTab === 'all'
                   ? 'bg-primary/10 border-primary shadow-sm'
@@ -408,7 +437,7 @@ export default function AdminModerationPage() {
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setActiveTab(tab.key)}
+                  onClick={() => changeTab(tab.key)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                     isActive
                       ? 'bg-purple-600 text-white shadow-xs'
@@ -434,7 +463,10 @@ export default function AdminModerationPage() {
               type="text"
               placeholder="Cari judul, ustadz, masjid, relawan..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
               className="w-full bg-surface-container-low border border-surface-container-high rounded-xl pl-8 pr-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-purple-600"
             />
           </div>
@@ -452,7 +484,7 @@ export default function AdminModerationPage() {
                   className="w-4 h-4 rounded border-amber-600 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
                 />
                 <span className="text-xs font-bold text-on-surface">
-                  Pilih Semua ({pendingSessionsInView.length} kajian menunggu kurasi)
+                  Pilih Semua di Halaman Ini ({pendingSessionsInView.length} kajian menunggu kurasi)
                 </span>
               </label>
 
@@ -498,7 +530,7 @@ export default function AdminModerationPage() {
                   title="Setujui seluruh kajian yang sedang menunggu kurasi di daftar ini"
                 >
                   <span className="material-symbols-outlined text-[16px]">done_all</span>
-                  <span>Setujui Semua ({pendingSessionsInView.length})</span>
+                  <span>Setujui Semua di Halaman Ini ({pendingSessionsInView.length})</span>
                 </button>
               )}
             </div>
@@ -790,6 +822,65 @@ export default function AdminModerationPage() {
                   </div>
                 );
               })}
+            </div>
+          )}
+
+          {/* Pagination */}
+          {!loading && totalInView > 0 && (
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-1">
+              <p className="text-xs text-on-surface-variant">
+                Menampilkan{' '}
+                <span className="font-semibold text-on-surface">
+                  {(page - 1) * ADMIN_SESSIONS_PAGE_SIZE + 1}–
+                  {Math.min(page * ADMIN_SESSIONS_PAGE_SIZE, totalInView)}
+                </span>{' '}
+                dari <span className="font-semibold text-on-surface">{totalInView}</span> kajian
+              </p>
+              {totalPages > 1 && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPage(1)}
+                    disabled={page <= 1}
+                    className="p-1.5 rounded-xl text-on-surface-variant bg-surface-container-low hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed"
+                    title="Halaman pertama"
+                    aria-label="Halaman pertama"
+                  >
+                    <span className="material-symbols-outlined text-[16px] block">first_page</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    disabled={page <= 1}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-on-surface-variant bg-surface-container-low hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">chevron_left</span>
+                    Sebelumnya
+                  </button>
+                  <span className="px-2 text-xs font-semibold text-on-surface whitespace-nowrap">
+                    {page} / {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={page >= totalPages}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-on-surface-variant bg-surface-container-low hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    Berikutnya
+                    <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPage(totalPages)}
+                    disabled={page >= totalPages}
+                    className="p-1.5 rounded-xl text-on-surface-variant bg-surface-container-low hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed"
+                    title="Halaman terakhir"
+                    aria-label="Halaman terakhir"
+                  >
+                    <span className="material-symbols-outlined text-[16px] block">last_page</span>
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
